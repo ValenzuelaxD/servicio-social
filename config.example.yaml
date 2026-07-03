@@ -1,0 +1,65 @@
+# Configuración del Monitor de Padlet
+# ====================================
+# 
+# IMPORTANTE: Para Dokploy/Docker, usa VARIABLES DE ENTORNO en lugar de este archivo.
+# Consulta .env.example para la lista de variables soportadas.
+#
+# Este archivo es para ejecución LOCAL sin Docker.
+# Copia este archivo como config.yaml y edita los valores
+
+# URL del feed RSS del Padlet (REQUERIDO)
+padlet:
+  feed_url: "https://padlet.com/padlets/TU_BOARD_ID/exports/feed.xml?token=TU_TOKEN_AQUI"
+  name: "CONVOCATORIA DE SERVICIO SOCIAL– Periodo AGOSTO-DICIEMBRE 2026"
+  
+  # Opcional: API de Padlet (requiere suscripción y permisos de admin)
+  # Si el feed RSS está vacío, el script intentará usar la API
+  # api_key: "TU_API_KEY_AQUI"
+  # board_id: "TU_BOARD_ID_AQUI"
+
+# Configuración de monitoreo
+monitor:
+  interval_seconds: 300  # 5 minutos
+  max_retries: 3
+  retry_delay_seconds: 30
+
+# Archivo de persistencia
+state:
+  file_path: "padlet_state.json"
+
+# Configuración de notificaciones
+notification:
+  # Método: email, telegram, webhook, console, ntfy
+  method: "console"
+  
+  # Configuración para email (USAR VARIABLES DE ENTORNO para credenciales)
+  # email:
+  #   smtp_server: "smtp.gmail.com"
+  #   smtp_port: 587
+  #   use_tls: true
+  #   sender: "tu@email.com"
+  #   # password: NO configurar aqui - usar variable de entorno EMAIL_PASSWORD
+  
+  # Configuración para Telegram
+  # telegram:
+  #   bot_token: "TU_TOKEN_BOT"
+  #   chat_id: "TU_CHAT_ID"
+  
+  # Configuración para Webhook
+  # webhook:
+  #   url: "https://tu-servidor.com/webhook"
+  #   headers:
+  #     Authorization: "Bearer tu_token"
+  #     Content-Type: "application/json"
+  
+  # Configuración para NTFY (RECOMENDADO)
+  # ntfy:
+  #   topic: "tu-topic"
+  #   server: "https://ntfy.sh"
+
+# Logging
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  file: "padlet_monitor.log"
+  max_bytes: 10485760  # 10 MB
+  backup_count: 5

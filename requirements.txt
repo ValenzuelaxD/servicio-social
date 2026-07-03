@@ -1,0 +1,4 @@
+# Dependencias para el Monitor de Padlet
+feedparser>=6.0.0
+pyyaml>=6.0
+requests>=2.28.0
